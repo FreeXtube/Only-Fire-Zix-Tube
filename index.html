@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Only Fire</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+
+    <div id="telegram-bubble" class="telegram-bubble" onclick="openTelegramGroup()">
+        </div>
+
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-card">
+            <h1 class="logo">Only Fire</h1>
+            
+            <form id="login-form">
+                <h2 style="color: var(--highlight-color); margin-bottom: 20px;">Iniciar Sesión</h2>
+                <div class="input-group">
+                    <label for="login-user"><i class="fas fa-user"></i> Usuario o Email</label>
+                    <input type="text" id="login-user" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-pass"><i class="fas fa-lock"></i> Contraseña</label>
+                    <input type="password" id="login-pass" required>
+                </div>
+                <button type="submit" class="btn-main">Entrar a la Plataforma</button>
+                <button type="button" class="btn-secondary" onclick="toggleAuth('register')">¿No tienes cuenta? Regístrate</button>
+            </form>
+
+            <form id="register-form" class="hidden">
+                <h2 style="color: var(--highlight-color); margin-bottom: 20px;">Registro (Solicitud de Cuenta)</h2>
+                <div class="input-group">
+                    <label for="reg-name"><i class="fas fa-signature"></i> Nombre Completo</label>
+                    <input type="text" id="reg-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-country"><i class="fas fa-flag"></i> País (Para asignar Moneda)</label>
+                    <input type="text" id="reg-country" placeholder="Ej: Colombia, Mexico, Argentina" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-user"><i class="fas fa-user-plus"></i> Nombre de Usuario</label>
+                    <input type="text" id="reg-user" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-email"><i class="fas fa-at"></i> Email</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-pass"><i class="fas fa-key"></i> Contraseña</label>
+                    <input type="password" id="reg-pass" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-bank-name"><i class="fas fa-university"></i> Nombre del Banco</label>
+                    <input type="text" id="reg-bank-name" placeholder="Ej: Bancolombia, Citibanamex" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-bank-acc"><i class="fas fa-credit-card"></i> Cuenta Bancaria/Clabe/ID</label>
+                    <input type="text" id="reg-bank-acc" placeholder="Tu número de cuenta para retiros" required>
+                </div>
+                <button type="submit" class="btn-main">Solicitar Cuenta</button>
+                <button type="button" class="btn-secondary" onclick="toggleAuth('login')">Ya tengo cuenta</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="user-dashboard" class="dashboard-container hidden">
+
+        <div class="sidebar">
+            <h2 class="logo-sidebar">Only Fire</h2>
+            <p id="user-code-display" class="user-id-sidebar"></p>
+            <div class="nav-menu">
+                <button class="nav-btn active" onclick="switchTab('tab-profile', this)"><i class="fas fa-user-circle"></i> Perfil</button>
+                <button class="nav-btn" onclick="switchTab('tab-wallet', this)"><i class="fas fa-wallet"></i> Billetera</button>
+                <button class="nav-btn" onclick="switchTab('tab-shop', this)"><i class="fas fa-store"></i> Tienda</button>
+                <button class="nav-btn" onclick="switchTab('tab-history', this)"><i class="fas fa-history"></i> Historial</button>
+                <button class="nav-btn" onclick="switchTab('tab-chat', this)"><i class="fas fa-comment-dots"></i> Chat Admin</button>
+            </div>
+            <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+        </div>
+
+        <div class="main-content">
+            
+            <div class="header-card">
+                <div class="header-info">
+                    <img id="top-profile-pic" src="" alt="Profile" class="header-profile-pic">
+                    <div class="greeting-box">
+                        <h3 id="top-greeting">Bienvenido!</h3>
+                        <p class="top-username" id="top-username"></p>
+                    </div>
+                </div>
+                <div class="balance-card">
+                    <small>Saldo Actual (Valor de Referencia)</small>
+                    <h1 id="user-balance" class="balance-amount"></h1>
+                </div>
+            </div>
+
+            <div id="timer-msg-bank" class="timer-message hidden"></div>
+            <div id="timer-msg-shop" class="timer-message hidden"></div>
+
+            <hr>
+
+            <div id="tab-profile" class="tab-content">
+                <h2><i class="fas fa-user-circle"></i> Mi Perfil y Contacto</h2>
+                
+                <div class="profile-grid">
+                    
+                    <div class="profile-photo-panel">
+                        <img id="profile-pic-lg" src="" alt="Profile" class="profile-pic-lg">
+                        <input type="file" id="image-loader" accept="image/*" class="hidden">
+                        <button class="btn-secondary" onclick="triggerImageUpload()"><i class="fas fa-camera"></i> Cambiar Foto</button>
+                        <p class="profile-code-display">ID Único: <input type="text" id="profile-code" readonly></p>
+                    </div>
+                    
+                    <div class="profile-details-panel">
+                        <h4 style="color: var(--highlight-color); margin-bottom: 15px;">Datos de Contacto y Cuenta</h4>
+                        <div class="input-group">
+                            <label for="p-name"><i class="fas fa-signature"></i> Nombre Completo</label>
+                            <input type="text" id="p-name">
+                        </div>
+                        <div class="input-group">
+                            <label for="p-user"><i class="fas fa-user"></i> Nombre de Usuario (No modificable)</label>
+                            <input type="text" id="p-user" readonly style="background-color: var(--card-bg-dark);">
+                        </div>
+                        <div class="input-group">
+                            <label for="p-email"><i class="fas fa-at"></i> Email</label>
+                            <input type="email" id="p-email">
+                        </div>
+                        <div class="input-group-inline">
+                            <div class="input-group">
+                                <label for="p-age"><i class="fas fa-birthday-cake"></i> Edad</label>
+                                <input type="number" id="p-age">
+                            </div>
+                            <div class="input-group">
+                                <label for="p-phone"><i class="fab fa-whatsapp"></i> WhatsApp/Teléfono</label>
+                                <input type="text" id="p-phone" placeholder="Ej: +57 300 123 4567">
+                            </div>
+                        </div>
+                        
+                        <h4 style="color: var(--highlight-color); margin: 20px 0 10px 0;">Datos Bancarios para Retiro</h4>
+                        <div class="input-group">
+                            <label for="p-bank-name"><i class="fas fa-university"></i> Nombre del Banco</label>
+                            <input type="text" id="p-bank-name" placeholder="Ej: Bancolombia, Citibanamex">
+                        </div>
+                        <div class="input-group">
+                            <label for="p-bank-acc"><i class="fas fa-credit-card"></i> Cuenta Bancaria/Clabe/ID</label>
+                            <input type="text" id="p-bank-acc" placeholder="Número de cuenta para recibir fondos">
+                        </div>
+
+                        <button class="btn-main" onclick="saveProfile()"><i class="fas fa-save"></i> Guardar Cambios</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-wallet" class="tab-content hidden">
+                <h2><i class="fas fa-wallet"></i> Solicitud de Retiro</h2>
+                <p>Selecciona el banco o billetera digital a donde deseas retirar tus fondos.</p>
+                
+                <div id="bank-list" class="bank-grid">
+                    </div>
+            </div>
+            
+            <div id="tab-shop" class="tab-content hidden">
+                <h2><i class="fas fa-store"></i> Canjea tu Saldo por Productos</h2>
+                <p>Usa tu saldo para canjear productos de alta demanda. <p style="color: brown;">El precio de los productos es en dólares, no en la moneda de tu país.</p> </p>
+                
+                <div id="products-container" class="shop-grid">
+                    </div>
+            </div>
+
+            <div id="tab-history" class="tab-content hidden">
+                <h2><i class="fas fa-history"></i> Historial de Movimientos</h2>
+                <ul id="history-list" class="history-list">
+                    </ul>
+            </div>
+            
+            <div id="tab-chat" class="tab-content hidden">
+                <h2><i class="fas fa-comment-dots"></i> Chat de Soporte</h2>
+                <div class="chat-container">
+                    <div id="chat-window" class="chat-window">
+                        </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Escribe tu mensaje al administrador..." onkeypress="if(event.keyCode == 13) sendMessage()">
+                        <button class="btn-main" onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Enviar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <div id="withdraw-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('withdraw-modal')">&times;</span>
+            <h2>Solicitar Retiro a <span id="selected-bank-name" style="color:var(--highlight-color);"></span></h2>
+            
+            <p><strong>Cuenta Registrada:</strong></p>
+            <p style="margin-left: 10px;">Banco: <span id="w-bank-name-display" style="font-weight:bold;">N/A</span></p>
+            <p style="margin-left: 10px; margin-bottom: 15px;">No. Cuenta: <span id="w-bank-acc-display" style="font-weight:bold;">N/A</span></p>
+
+            <div class="input-group">
+                <label for="w-amount">Monto a Retirar (USD)</label>
+                <input type="number" id="w-amount" placeholder="Ej: 50.00">
+            </div>
+            <div class="input-group">
+                <label for="w-name">Nombre de Contacto</label>
+                <input type="text" id="w-name" readonly>
+            </div>
+            <div class="input-group">
+                <label for="w-phone">WhatsApp/Teléfono de Contacto</label>
+                <input type="text" id="w-phone" readonly>
+            </div>
+            <button class="btn-main" onclick="processWithdrawal()">Confirmar Solicitud de Retiro</button>
+        </div>
+    </div>
+
+    <div id="redeem-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('redeem-modal')">&times;</span>
+            <h2 id="redeem-product-title">Canjear Producto</h2>
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <p style="font-size: 1.2em; font-weight: bold;">Producto: <span id="redeem-product-name"></span></p>
+                <p style="font-size: 1.5em; color: var(--highlight-color);">Costo: <span id="redeem-product-price"></span></p>
+            </div>
+
+            <p style="text-align: center;">Por favor, confirma tus datos de envío/contacto:</p>
+            
+            <div class="input-group">
+                <label for="r-name">Nombre Completo</label>
+                <input type="text" id="r-name" placeholder="Nombre para envío">
+            </div>
+            <div class="input-group">
+                <label for="r-email">Email</label>
+                <input type="email" id="r-email" placeholder="Correo para notificaciones">
+            </div>
+            <div class="input-group">
+                <label for="r-phone">WhatsApp/Teléfono</label>
+                <input type="text" id="r-phone" placeholder="WhatsApp de contacto">
+            </div>
+            
+            <button class="btn-main" onclick="confirmRedeem()">Confirmar Canje</button>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="dashboard-container hidden">
+        
+        <div class="sidebar admin-sidebar">
+            <h2 class="logo-sidebar" style="color: var(--danger);">ADMIN DECK</h2>
+            <div class="nav-menu">
+                <button class="nav-btn active" id="tab-users" onclick="adminTab('users')"><i class="fas fa-users-cog"></i> Gestión de Usuarios</button>
+                <button class="nav-btn" id="tab-transactions" onclick="adminTab('transactions')"><i class="fas fa-exchange-alt"></i> Transacciones (0)</button> 
+                <button class="nav-btn" id="tab-chat" onclick="adminTab('chat')"><i class="fas fa-headset"></i> Soporte Chat</button>
+            </div>
+            <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión Admin</button>
+        </div>
+
+        <div class="main-content">
+            
+            <div class="header-card admin-header">
+                <h2>Panel de Administración <i class="fas fa-shield-alt"></i></h2>
+            </div>
+            
+            <div id="admin-users-view" class="tab-content">
+                <h3><i class="fas fa-chart-line"></i> Estadísticas Rápidas</h3>
+                <div class="admin-stats-grid">
+                    <div class="stat-card">
+                        <small>Total de Usuarios</small>
+                        <h2 id="total-users">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <small>Cuentas Pendientes</small>
+                        <h2 id="pending-users-count" style="color: var(--warning);">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <small>Fondos Totales (USD)</small>
+                        <h2 id="total-funds" style="color: var(--highlight-color);">$0.00</h2>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h3><i class="fas fa-users"></i> Listado de Usuarios</h3>
+                <div class="input-group" style="max-width: 400px; margin-bottom: 15px;">
+                    <label for="admin-search-user"><i class="fas fa-search"></i> Buscar por Usuario/ID</label>
+                    <input type="text" id="admin-search-user" onkeyup="renderAdminUsers(this.value)" placeholder="Ej: user123 o 100000">
+                </div>
+                
+                <div class="table-responsive">
+                    <table id="users-table" class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario/País</th>
+                                <th>ID</th>
+                                <th>Saldo (USD)</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="admin-chat-view" class="tab-content hidden">
+                <h3><i class="fas fa-headset"></i> Bandeja de Soporte</h3>
+                <div class="admin-chat-grid">
+                    <div class="chat-list-panel">
+                        <h4>Usuarios con Mensajes Recientes</h4>
+                        <ul id="admin-chat-list" class="admin-chat-list">
+                            </ul>
+                    </div>
+                    <div class="chat-preview-panel">
+                        <p style="text-align:center; padding: 20px;">Selecciona un usuario a la izquierda para iniciar la conversación.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="admin-transactions-view" class="tab-content hidden">
+                <h3><i class="fas fa-exchange-alt"></i> Transacciones Pendientes (<span id="pending-tx-count">0</span>)</h3>
+                <p>Gestiona solicitudes de retiro y canje pendientes de aprobación.</p>
+                
+                <div class="table-responsive">
+                    <table id="transactions-table" class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Tipo / Usuario</th>
+                                <th>Detalle</th>
+                                <th>Monto / Costo</th>
+                                <th>Solicitud</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    
+    <div id="admin-details-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('admin-details-modal')">&times;</span>
+            <h2 id="admin-detail-username">Detalles de Usuario</h2>
+            
+            <div id="admin-details-content" class="user-details-panel">
+                </div>
+            
+            <hr>
+            
+            <h4 style="margin-bottom: 10px; color: var(--primary-color);">Acciones de Gestión de Cuenta</h4>
+            
+            <div class="admin-actions-grid">
+                <button class="btn-main" id="admin-btn-send" onclick="adminModifyBalanceFromDetails()"><i class="fas fa-coins"></i> Ajustar Saldo/Puntos</button>
+                
+                <button class="btn-success hidden" id="admin-btn-approve" onclick="adminApproveUserFromDetails()"><i class="fas fa-check-circle"></i> Aceptar Cuenta</button>
+                
+                <button class="btn-danger hidden" id="admin-btn-ban" onclick="adminBanUserFromDetails()"><i class="fas fa-lock"></i> Bloquear/Desbloquear</button>
+                
+                <button class="btn-secondary" id="admin-btn-delete" onclick="adminDeleteUserConfirmation()"><i class="fas fa-user-times"></i> ELIMINAR Usuario</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-chat-modal" class="modal hidden">
+        <div class="modal-content chat-modal-content">
+            <span class="close-btn" onclick="closeModal('admin-chat-modal')">&times;</span>
+            <h2 id="admin-chat-title" style="border-bottom: 1px solid var(--secondary-bg); padding-bottom: 10px;">Chat con Usuario</h2>
+            
+            <div id="admin-chat-window" class="chat-window admin-chat-window">
+                </div>
+            <div class="chat-input-area">
+                <input type="text" id="admin-chat-input" placeholder="Escribe tu respuesta..." onkeypress="if(event.keyCode == 13) sendAdminMessage()">
+                <button class="btn-main" onclick="sendAdminMessage()"><i class="fas fa-paper-plane"></i> Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
